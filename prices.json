@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-30",
+  "lastUpdated": "2026-12-07",
   "source": "CarbonXFuture trading desk",
   "prices": {
     "cxf-usgulf": 21.5,
@@ -14,17 +14,17 @@
   "benchmarks": {
     "eua": {
       "label": "EUA — EU ETS (Dec-26)",
-      "value": 84.8,
+      "value": 82.65,
       "unit": "EUR/t",
-      "asof": "2026-11-30",
-      "source": "Trading Economics EU Carbon Permits (CFD tracking the benchmark contract): EUR 84.80 on 30 Nov 2026, +0.27% on the day (price box/table; page summary line shows 84.76, +0.25%). Verified 2026-11-30."
+      "asof": "2026-12-11",
+      "source": "Trading Economics EU Carbon Permits (CFD tracking the benchmark contract): EUR 82.65 on 11 Dec 2026, -0.31% on the day. Verified 2026-12-12."
     },
     "accu": {
       "label": "ACCU — Australia",
-      "value": 25.19,
+      "value": 24.76,
       "unit": "USD/t",
-      "asof": "2026-11-26",
-      "source": "CORE Markets market prices page: ACCU spot last close A$37.95, prices last updated end of day 26 Nov 2026. FX: AUD/USD 0.66376 (Trading Economics, 30 Nov 2026). A$37.95 x 0.66376 = US$25.19. Verified 2026-11-30."
+      "asof": "2026-12-10",
+      "source": "CORE Markets market prices page: ACCU spot last close A$37.95, prices last updated end of day 10 Dec 2026. FX: AUD/USD 0.65235 (Trading Economics, 11-12 Dec 2026). A$37.95 x 0.65235 = US$24.76. Verified 2026-12-12."
     }
   },
   "feedstock": {
