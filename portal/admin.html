@@ -917,8 +917,8 @@ async function loadMembers(){
     });
   } catch(e){}
   const subPill = s => {
-    const cls = { active:'validated', trial:'approved', launch_free:'approved', exempt:'validated', past_due:'pending', canceled:'rejected' }[s] || 'pending';
-    return `<span class="pill ${cls}">${esc((s || 'launch_free').replace('_',' '))}</span>`;
+    const cls = { active:'validated', trial:'approved', launch_free:'approved', exempt:'validated', unpaid:'pending', past_due:'pending', canceled:'rejected' }[s] || 'pending';
+    return `<span class="pill ${cls}">${esc((s || 'unpaid').replace('_',' '))}</span>`;
   };
   el.innerHTML = `<table><tr><th>Company</th><th>Contact</th><th>Email</th><th>Type</th><th>Status</th><th>Subscription</th><th>Actions</th></tr>` +
     data.map(m => { const ni = noteInfo[m.id]; return `<tr>
@@ -1051,7 +1051,7 @@ async function addSubscriber(){
   audit('subscriber_added_manually', email); inp.value = ''; loadSubs(); loadSubscriberCount();
 }
 
-const SUB_STATES = ['launch_free','trial','active','past_due','canceled','exempt'];
+const SUB_STATES = ['unpaid','active','past_due','canceled','exempt','trial','launch_free'];
 async function setSubscription(id){
   const s = prompt('Subscription status — one of:\n' + SUB_STATES.join(' | '), 'active');
   if (s === null) return;

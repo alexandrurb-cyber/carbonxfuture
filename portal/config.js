@@ -14,8 +14,10 @@ const CXF_FACTORS = {
   // CXF-RR Tier 2 (measured facility data) up to ≈1.3 t/1,000 gal is desk-assessed, not self-served.
 };
 
-// Market Access subscriptions ($199 collector / $299 processor, 3-month free trial).
-// While CXF_ENFORCE_SUBSCRIPTION is false (launch period), everyone has full access.
-// Flip to true to require an active/trial/exempt subscription for market features.
-const CXF_ENFORCE_SUBSCRIPTION = false;
-const CXF_SUB_OK = ['launch_free', 'trial', 'active', 'exempt'];
+// Market Access subscriptions ($199 collector / $299 processor), billed from day one
+// since 2026-12-12 (no free trial). Members approved before that date are
+// grandfathered with subscription_status 'exempt' (portal/schema-paid-membership.sql).
+// New members start as 'unpaid' and need 'active' for market features
+// ('trial' kept only for any Stripe trial started before the change).
+const CXF_ENFORCE_SUBSCRIPTION = true;
+const CXF_SUB_OK = ['active', 'exempt', 'trial'];

@@ -151,13 +151,13 @@ function renderPending(){
 /* ---------- Main dashboard ---------- */
 function renderDashboard(){
   const t = MEMBER.member_type;
-  const subOk = !CXF_ENFORCE_SUBSCRIPTION || CXF_SUB_OK.includes(MEMBER.subscription_status || 'launch_free');
+  const subOk = !CXF_ENFORCE_SUBSCRIPTION || CXF_SUB_OK.includes(MEMBER.subscription_status || 'none');
   const canReport = (t === 'collector' || t === 'rerefiner' || t === 'service_shop');
   const canSellOil = (t === 'collector' || t === 'rerefiner' || t === 'service_shop') && subOk;
   const subBanner = (CXF_ENFORCE_SUBSCRIPTION && !subOk) ? `
   <div class="notice" style="background:#FBEAEA;border-left-color:#A33;">
-    Your CXF Market Access subscription is <b>${esc(MEMBER.subscription_status || 'inactive')}</b>. Market features (feedstock listings, marketplace) are paused —
-    <a href="/pricing.html" style="color:var(--forest-light);font-weight:600;">reactivate your plan</a> or contact desk@carbonxfuture.com.
+    Your CXF Market Access subscription is <b>${esc(MEMBER.subscription_status || 'not active yet')}</b>. Market features (feedstock listings, marketplace) unlock with an active plan —
+    <a href="/pricing.html" style="color:var(--forest-light);font-weight:600;">subscribe on the membership page</a> or contact desk@carbonxfuture.com. Once your payment goes through, the desk activates your access.
   </div>` : '';
   document.getElementById('app').innerHTML = `
   <h1>${esc(MEMBER.company)}</h1>
